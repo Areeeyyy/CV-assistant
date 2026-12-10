@@ -51,6 +51,8 @@ from fastapi.responses import HTMLResponse
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import extract_cv_v2 as rb
 import predict_cv as pc
+import rank_endpoint
+from hybrid_scorer import HybridCVScorer, KriteriaOwner
 
 app = FastAPI(title="ASAH Takoyaki CV Pipeline")
 app.add_middleware(
@@ -59,6 +61,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.include_router(rank_endpoint.router)
 
 MODEL, NUM, CAT = None, None, None
 SUPPORTED = {".pdf", ".txt", ".docx", ".png", ".jpg", ".jpeg"}
@@ -68,6 +71,13 @@ SUPPORTED = {".pdf", ".txt", ".docx", ".png", ".jpg", ".jpeg"}
 def load_model():
     global MODEL, NUM, CAT
     MODEL, NUM, CAT = pc.load_model(pc.DEFAULT_MODEL)
+    rank_endpoint.configure(MODEL, NUM, CAT)
+    SCORER = HybridCVScorer(
+        kriteria=KriteriaOwner(),
+        model_rf=MODEL,
+        fitur_num=NUM,
+        fitur_cat=CAT,
+    )
 
 
 def _score_file(path, method):
