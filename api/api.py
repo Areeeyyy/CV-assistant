@@ -90,7 +90,7 @@ def _score_file(path, method):
         result = rb.extract_file(path)
     row = rb.public_row(result)
     label, proba, score = pc.predict_one_row(MODEL, NUM, CAT, row)
-    return {
+    out = {
         "file": Path(path).name,
         "nama": row.get("nama", ""),
         "email": row.get("email", ""),
@@ -106,6 +106,31 @@ def _score_file(path, method):
         "source": result.get("_source", "rule_based"),
         "warnings": result.get("_warnings", []),
     }
+    # --- Tambahan untuk frontend (field lama di atas tidak diubah) ---
+    # detail: apa yang terbaca dari CV. usage: token dan biaya, hanya ada pada metode llm.
+    detail = {
+        "kecamatan": row.get("kecamatan", ""),
+        "jenjang_pendidikan": row.get("jenjang_pendidikan", ""),
+        "status_kuliah": row.get("status_kuliah"),
+        "ketersediaan_teks": row.get("ketersediaan_teks", ""),
+        "jobs": [
+            {
+                "line": j.get("line", ""),
+                "months": j.get("months"),
+                "category": j.get("category"),
+                "current": bool(j.get("current")),
+                "weak": bool(j.get("weak")),
+            }
+            for j in (result.get("_jobs") or [])
+        ],
+    }
+    raw = result.get("_llm_raw")
+    if raw:
+        detail["skills"] = raw.get("skills") or []
+    out["detail"] = detail
+    if result.get("_usage"):
+        out["usage"] = result["_usage"]
+    return out
 
 
 @app.get("/health")

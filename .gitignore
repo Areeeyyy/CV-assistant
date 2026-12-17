@@ -1,29 +1,8 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-.venv/
-venv/
-env/
-*.egg-info/
+node_modules/
 dist/
-build/
-
-# API keys and secrets -- NEVER commit these
-apikey.txt
+venv/
+.venv/
+__pycache__/
 .env
-.env.local
-*.key
-*.pem
-
-# Generated outputs
-ranked.csv
-*.log
-
-# Test data (regenerable with generate_dummy_pdfs.py)
-dummy_cv_pdfs/
-
-# Editor and OS
-.vscode/
-.DS_Store
-Thumbs.db
+*.db
+uploads/

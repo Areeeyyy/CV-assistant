@@ -224,7 +224,8 @@ def call_llm(text, model, api_key=None, timeout=120, tag=None):
         # truncated JSON. 4000 leaves room for the reasoning AND
         # the JSON; the model stops after the JSON object, so the
         # extra headroom does not add tokens to a good call.
-        "max_tokens": 8000,
+        "max_tokens": 20000,
+        "reasoning": {"enabled": False},
     }
     last_error = None
     blank_retries = 0

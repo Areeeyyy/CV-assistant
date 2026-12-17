@@ -22,12 +22,12 @@ VALID_LOKASI = {"area_cabang", "sekitar", "jauh"}
 VALID_TIPE_KERJA = {"full_time", "part_time", "tidak_ada"}
 
 # [USULAN] konstanta baru
-MAKS_SKILL = 8                      # cap skill relevan (anti keyword stuffing)
-AMBANG_TEKS = 200                   # karakter minimum agar teks CV dianggap terbaca
+MAKS_SKILL = 8                      
+AMBANG_TEKS = 200                   
 TIDAK_DISEBUTKAN = ("rata_lama_kerja_bulan", "shift_pagi", "shift_siang", "shift_malam", "bisa_weekend")
 LABEL_GAGAL = "Gagal Baca"
 LABEL_TIDAK_LOLOS = "Tidak Memenuhi Syarat"
-BOBOT_KELAS = {"cocok": 100.0, "cukup": 55.0, "kurang": 15.0}   # sama dengan versi tim; putuskan dan dokumentasikan
+BOBOT_KELAS = {"cocok": 100.0, "cukup": 55.0, "kurang": 15.0}   
 
 
 @dataclass
