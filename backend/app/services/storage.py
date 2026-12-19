@@ -21,7 +21,12 @@ PREFIX = "supabase:"
 
 
 def _headers() -> dict:
-    return {"Authorization": f"Bearer {SUPABASE_SERVICE_KEY}", "apikey": SUPABASE_SERVICE_KEY}
+    headers = {"apikey": SUPABASE_SERVICE_KEY}
+    # New sb_secret_ keys are not JWTs and must not be sent as Bearer tokens.
+    # Legacy service_role keys are JWTs and still use Authorization.
+    if not SUPABASE_SERVICE_KEY.startswith("sb_"):
+        headers["Authorization"] = f"Bearer {SUPABASE_SERVICE_KEY}"
+    return headers
 
 
 def _url(key: str, authenticated: bool = False) -> str:
